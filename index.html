@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaSkill · Планирование продаж</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#192342;font:16px/1.5 Arial,sans-serif}
+main,header{width:min(1140px,93%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:21px 0;font-size:14px}strong{font-size:22px;letter-spacing:-1px}strong span{color:#6554ea}
+section,article{padding:26px;border-radius:20px;background:white;border:1px solid #e3e7ef;min-width:0}
+section{background:#19264c;color:white;padding:32px;margin-bottom:18px}
+h1,h2,p{margin:0 0 14px}h1{font-size:clamp(26px,4vw,42px);line-height:1.13;letter-spacing:-1px}h2{font-size:21px;letter-spacing:-.6px}
+section p{color:#dbe1fa}button{background:#edf0fa;color:#304066;border:none;padding:11px 15px;border-radius:10px;cursor:pointer;font:bold 14px Arial}
+button:hover{box-shadow:inset 0 0 0 2px #958ff7}button[aria-pressed=true]{background:#5846dc;color:white}
+section button{background:#acfae3;color:#13294b}main{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;padding-bottom:40px}
+section,.wide{grid-column:1/-1;margin:0}b{font-size:30px;display:block;letter-spacing:-1px}small,footer{font-size:14px;color:#53617b}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}
+.track{background:#eef1fa;border-radius:6px;overflow:hidden;margin:5px 0 13px;height:13px}
+i{display:block;height:100%;background:#6254e7;border-radius:6px;transition:width .25s}
+.teal{background:#098678}input{width:100%;accent-color:#5947dd;height:32px}output{font-weight:bold;padding:6px 10px;border-radius:9px;background:#e8f7f1;color:#07695e}
+#decision{border-top:1px solid #546084;margin-top:18px;padding-top:16px}footer{grid-column:1/-1}
+@media(max-width:750px){main{grid-template-columns:1fr;gap:12px}article,section{padding:18px}button{padding:11px}b{font-size:26px}header{font-size:12px}.stats{gap:9px}}
+</style>
+<header><strong>Nova<span>Skill</span></strong>Продажи · Июнь — август 2026</header>
+<main>
+<section><h1>Свой отдел продаж: начать с вечерней смены</h1>
+<p>64% контактов поступают с 18:30 до 22:30. Медиана первого касания — 8 ч 40 мин. Для текущего объёма нужно минимум 7 менеджеров ежедневно.</p>
+<button id="show" aria-expanded="false" aria-controls="decision">Показать рекомендацию ↗</button>
+<div hidden id="decision">Запустите пилот с усилением вечера все семь дней и приоритетом горячих заявок. Сохраните подрядчика на два дня пикового спроса каждого запуска. Сравните долю ответов за 15 минут, полные оплаты за 14 дней и стоимость одной оплаты по сопоставимым группам перед полным переходом. Данных о затратах для оценки экономии пока нет.</div></section>
+<article><div class="row"><h2>Входящий поток</h2><nav id="months" aria-label="Месяц"></nav></div>
+<div class="stats" id="metrics"></div><div id="trend"></div><small>Длина полосы показывает число тёплых контактов в день относительно августа. Справа указаны горячие заявки в день.</small></article>
+<article><h2>Нагрузка в дни запуска</h2>
+<div class="stats"><div><b>420</b>контактов в среднем</div><div><b>690</b>максимум за день</div></div>
+<p>До 86 горячих заявок в день. Пик обычно длится два дня.</p>
+<div class="row">18:30–22:30 <strong>64%</strong></div><div class="track"><i class="teal" style="width:64%"></i></div>
+<small>Остальные 36% приходятся на другое время суток. Долевое распределение приведено для всего периода.</small></article>
+<article><h2>Воронка за 14 дней</h2><nav id="types" aria-label="Тип потока"></nav><div id="steps" aria-live="polite"></div><small>Каждый этап рассчитан на 100 исходных обращений выбранного типа.</small></article>
+<article><h2>Аутсорсинг · 12 в штате</h2>
+<div class="stats"><div><b>9,2</b>в среднем в смене</div><div><b>6,2 ч</b>активности на человека</div></div>
+<p>За день менеджер делает 96 попыток звонка и отправляет 118 сообщений. На телефоне проводит 128 минут с учётом гудков.</p>
+<p>6% получают ответ за 15 минут, 34% — за три рабочих часа.</p><small>В 65% случаев на входящее сообщение сначала отвечает только автоматика. Человек подключается позже или вовсе не отвечает.</small></article>
+<article class="wide"><h2>Сколько менеджеров нужно в смене?</h2>
+<div class="row"><label for="team">Менеджеров в смене</label><strong id="count"></strong><output id="status"></output></div>
+<input type="range" min="1" max="18" value="7" id="team">
+<div class="row"><span>1</span><span>18</span></div>
+<div class="stats" id="result" aria-live="polite"></div>
+<p>48 ч ÷ 7 ч ≈ 6,86. Округляем вверх до 7 человек каждый день. Для покрытия недели нужно 49 смен. При 5/2 это 10 сотрудников, при 6 сменах в неделю — 9.</p>
+<small>Сценарий резерва предполагает одного дополнительного человека в смене. Это 56 смен, или 12 человек при 5/2 и 10 при шести сменах. Для запуска нужен отдельный подхват. Время обработки одного контакта в пик неизвестно.</small></article>
+<footer>NovaSkill · Условные данные CRM, телефонии и платформы курса. Объём работы в калькуляторе фиксирован на уровне 48 полезных часов в день.</footer></main>
+<script src="app.js"></script></html>
