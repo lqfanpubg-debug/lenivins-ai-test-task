@@ -3,3 +3,4 @@
 .clasp.json
 *.pem
 *.log
+dist/

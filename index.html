@@ -1,48 +1,139 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NovaSkill · Планирование продаж</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#192342;font:16px/1.5 Arial,sans-serif}
-main,header{width:min(1140px,93%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-header{padding:21px 0;font-size:14px}strong{font-size:22px;letter-spacing:-1px}strong span{color:#6554ea}
-section,article{padding:26px;border-radius:20px;background:white;border:1px solid #e3e7ef;min-width:0}
-section{background:#19264c;color:white;padding:32px;margin-bottom:18px}
-h1,h2,p{margin:0 0 14px}h1{font-size:clamp(26px,4vw,42px);line-height:1.13;letter-spacing:-1px}h2{font-size:21px;letter-spacing:-.6px}
-section p{color:#dbe1fa}button{background:#edf0fa;color:#304066;border:none;padding:11px 15px;border-radius:10px;cursor:pointer;font:bold 14px Arial}
-button:hover{box-shadow:inset 0 0 0 2px #958ff7}button[aria-pressed=true]{background:#5846dc;color:white}
-section button{background:#acfae3;color:#13294b}main{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;padding-bottom:40px}
-section,.wide{grid-column:1/-1;margin:0}b{font-size:30px;display:block;letter-spacing:-1px}small,footer{font-size:14px;color:#53617b}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}
-.track{background:#eef1fa;border-radius:6px;overflow:hidden;margin:5px 0 13px;height:13px}
-i{display:block;height:100%;background:#6254e7;border-radius:6px;transition:width .25s}
-.teal{background:#098678}input{width:100%;accent-color:#5947dd;height:32px}output{font-weight:bold;padding:6px 10px;border-radius:9px;background:#e8f7f1;color:#07695e}
-#decision{border-top:1px solid #546084;margin-top:18px;padding-top:16px}footer{grid-column:1/-1}
-@media(max-width:750px){main{grid-template-columns:1fr;gap:12px}article,section{padding:18px}button{padding:11px}b{font-size:26px}header{font-size:12px}.stats{gap:9px}}
-</style>
-<header><strong>Nova<span>Skill</span></strong>Продажи · Июнь — август 2026</header>
-<main>
-<section><h1>Свой отдел продаж: начать с вечерней смены</h1>
-<p>64% контактов поступают с 18:30 до 22:30. Медиана первого касания — 8 ч 40 мин. Для текущего объёма нужно минимум 7 менеджеров ежедневно.</p>
-<button id="show" aria-expanded="false" aria-controls="decision">Показать рекомендацию ↗</button>
-<div hidden id="decision">Запустите пилот с усилением вечера все семь дней и приоритетом горячих заявок. Сохраните подрядчика на два дня пикового спроса каждого запуска. Сравните долю ответов за 15 минут, полные оплаты за 14 дней и стоимость одной оплаты по сопоставимым группам перед полным переходом. Данных о затратах для оценки экономии пока нет.</div></section>
-<article><div class="row"><h2>Входящий поток</h2><nav id="months" aria-label="Месяц"></nav></div>
-<div class="stats" id="metrics"></div><div id="trend"></div><small>Длина полосы показывает число тёплых контактов в день относительно августа. Справа указаны горячие заявки в день.</small></article>
-<article><h2>Нагрузка в дни запуска</h2>
-<div class="stats"><div><b>420</b>контактов в среднем</div><div><b>690</b>максимум за день</div></div>
-<p>До 86 горячих заявок в день. Пик обычно длится два дня.</p>
-<div class="row">18:30–22:30 <strong>64%</strong></div><div class="track"><i class="teal" style="width:64%"></i></div>
-<small>Остальные 36% приходятся на другое время суток. Долевое распределение приведено для всего периода.</small></article>
-<article><h2>Воронка за 14 дней</h2><nav id="types" aria-label="Тип потока"></nav><div id="steps" aria-live="polite"></div><small>Каждый этап рассчитан на 100 исходных обращений выбранного типа.</small></article>
-<article><h2>Аутсорсинг · 12 в штате</h2>
-<div class="stats"><div><b>9,2</b>в среднем в смене</div><div><b>6,2 ч</b>активности на человека</div></div>
-<p>За день менеджер делает 96 попыток звонка и отправляет 118 сообщений. На телефоне проводит 128 минут с учётом гудков.</p>
-<p>6% получают ответ за 15 минут, 34% — за три рабочих часа.</p><small>В 65% случаев на входящее сообщение сначала отвечает только автоматика. Человек подключается позже или вовсе не отвечает.</small></article>
-<article class="wide"><h2>Сколько менеджеров нужно в смене?</h2>
-<div class="row"><label for="team">Менеджеров в смене</label><strong id="count"></strong><output id="status"></output></div>
-<input type="range" min="1" max="18" value="7" id="team">
-<div class="row"><span>1</span><span>18</span></div>
-<div class="stats" id="result" aria-live="polite"></div>
-<p>48 ч ÷ 7 ч ≈ 6,86. Округляем вверх до 7 человек каждый день. Для покрытия недели нужно 49 смен. При 5/2 это 10 сотрудников, при 6 сменах в неделю — 9.</p>
-<small>Сценарий резерва предполагает одного дополнительного человека в смене. Это 56 смен, или 12 человек при 5/2 и 10 при шести сменах. Для запуска нужен отдельный подхват. Время обработки одного контакта в пик неизвестно.</small></article>
-<footer>NovaSkill · Условные данные CRM, телефонии и платформы курса. Объём работы в калькуляторе фиксирован на уровне 48 полезных часов в день.</footer></main>
-<script src="app.js"></script></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaSkill — Sales Intelligence</title>
+  <meta name="description" content="Демо NovaSkill. Сравните входящий поток, скорость первого ответа и штат отдела продаж для двух графиков работы.">
+  <link rel="icon" href="brand.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><img src="brand.svg" alt="" width="39" height="39">NovaSkill<span>Sales Intelligence</span></div>
+    <div class="period"><span class="demo">Демо</span><span class="date"><i data-icon="calendar"></i>Июнь — август 2026</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="lead">
+      <div class="eyebrow"><i data-icon="target"></i>Управленческое решение</div>
+      <h1>Начните с собственной вечерней смены</h1>
+      <p>С 18:30 до 22:30 поступает <b>64% контактов</b>. В обычный день нужно <b>7 менеджеров</b> в смене. На время пиков сохраните помощь подрядчика.</p>
+      <button id="show" aria-expanded="false" aria-controls="decision"><span>Показать рекомендацию</span><i data-icon="down"></i></button>
+    </div>
+    <div class="art" aria-hidden="true"><img src="rise.svg" alt=""></div>
+    <div id="decision" hidden>
+      <div><h3>Усильте вечер</h3><p>Соберите свою смену на каждый вечер. Сместите начало части смен к вечеру и давайте горячим заявкам приоритет. Из 100 таких заявок полностью оплачивают курс 43, из 100 тёплых контактов — 7.</p></div>
+      <div><h3>Подключите подрядчика в пик</h3><p>При графике 5/2 начните с 10 сотрудников. Для дополнительного места в каждой смене потребуется 12. На два дня пика договоритесь, кто из подрядчиков возьмёт очередь. Измерьте время обработки одного обращения.</p></div>
+      <div><h3>Сравните результаты пилота</h3><p>У подрядчика за 15 минут отвечают на 6% обращений. Сравните эту долю, полные оплаты за 14 дней и стоимость одной оплаты у двух команд на похожем потоке. Для вывода об экономии нужны затраты обеих команд.</p></div>
+    </div>
+  </section>
+  <section class="flow">
+    <div class="head"><h2><i data-icon="bars"></i>Входящий поток</h2><div id="months" class="switch" role="group" aria-label="Месяц"></div></div>
+    <div class="kpis" id="metrics" aria-live="polite">
+      <div><div class="key"><em></em>Тёплые контакты</div><strong id="warm"></strong><small>в день</small></div>
+      <div><div class="key"><em class="gold"></em>Горячие заявки</div><strong id="hot"></strong><small>в день</small></div>
+    </div>
+    <div class="chart" id="trend" role="group" aria-label="Среднее за день по месяцам">
+      <div class="axis" aria-hidden="true"><span>200</span><span>150</span><span>100</span><span>50</span><span>0</span></div>
+    </div>
+  </section>
+  <section class="peak">
+    <h2><i data-icon="bolt"></i>Пики на запусках</h2>
+    <div class="peakBody">
+      <div class="peakItem"><span>В среднем за день</span><div><b>420</b> контактов</div><div class="rail"><i style="width:60.869565%"></i></div></div>
+      <div class="peakItem"><span>Максимум за день</span><div><b>690</b> контактов</div><div class="rail"><i></i></div></div>
+      <div class="peakBottom"><div><b class="gold">86</b><span>горячих заявок<br>за день на пике</span></div><div><b>2 дня</b><span>обычно длится<br>пик запуска</span></div></div>
+    </div>
+  </section>
+  <section class="evening">
+    <h2><i data-icon="moon"></i>Вечерняя нагрузка</h2>
+    <div class="eveningBody">
+      <div class="donut" role="img" aria-label="С 18:30 до 22:30 поступает 64% контактов, в другое время — 36%">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="ocean" x1="0" x2="0.9" y1="0" y2="1"><stop stop-color="#427dff"/><stop offset=".54" stop-color="#57adff"/><stop offset="1" stop-color="#55d9f0"/></linearGradient>
+            <linearGradient id="other" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#364e73"/><stop offset="1" stop-color="#253b60"/></linearGradient>
+            <g id="ring" fill="none" stroke-width="26" transform="rotate(-90 100 100)">
+              <circle cx="100" cy="100" r="83" stroke="url(#other)"/>
+              <circle cx="100" cy="100" r="83" stroke="url(#ocean)" pathLength="100" stroke-dasharray="64 36"/>
+            </g>
+          </defs>
+          <use href="#ring" transform="translate(0 4)" opacity=".46" style="filter:brightness(.58)"/><use href="#ring"/>
+          <circle cx="100" cy="100" r="95.5" stroke="#fff" stroke-opacity=".16" fill="none"/>
+        </svg>
+        <div><b>64%</b><span>18:30–22:30</span></div>
+      </div>
+      <div class="split"><span class="key"><em></em>Вечер <b>64%</b></span><span class="key"><em></em>Остальное время <b>36%</b></span></div>
+      <p>Сместите часть смен на вечер, чтобы сократить ожидание ответа.</p>
+    </div>
+  </section>
+  <section class="partner">
+    <h2><i data-icon="users"></i>Команда подрядчика</h2>
+    <div class="people">
+      <div><b>12</b>в штате</div><div><b>9,2</b>в среднем в смене</div><div><b>6,2 ч</b>активности в день на человека</div>
+    </div>
+    <div class="effort"><h3>На менеджера за день</h3>
+      <div><i data-icon="call"></i>Попытки звонка<b>96</b></div>
+      <div><i data-icon="chat"></i>Сообщения<b>118</b></div>
+      <div><i data-icon="clock"></i>На телефоне с учётом гудков<b>128 мин</b></div>
+    </div>
+    <div class="speed">
+      <div><i data-icon="timer"></i><div><b>8 ч 40 мин</b><span>Медиана первого касания</span></div></div>
+      <div><b>6%</b><span>ответ за 15 минут</span></div>
+      <div><b>34%</b><span>ответ за 3 рабочих часа</span></div>
+    </div>
+    <p>В <b>65%</b> случаев первой отвечает только автоматика. Менеджер подключается позже или совсем не отвечает.</p>
+  </section>
+  <section class="funnel">
+    <div class="head"><h2><i data-icon="funnel"></i>Воронка продаж</h2><div class="switch" id="types" role="group" aria-label="Вид обращения"></div></div>
+    <small class="base">На 100 исходных обращений</small>
+    <div id="steps" aria-label="На 100 обращений"></div>
+    <p id="conversion" aria-live="polite"></p>
+  </section>
+  <section class="plan">
+    <div class="head"><h2><i data-icon="calc"></i>Планирование штата</h2><span class="model">48 ч в день · 7 ч на менеджера · 7 дней в неделю</span></div>
+    <div class="planner">
+      <div class="controls">
+        <label for="team">Менеджеров в смене</label>
+        <div class="counter"><button id="minus" aria-label="Уменьшить смену">−</button><b id="count"></b><button id="plus" aria-label="Увеличить смену">+</button></div>
+        <input id="team" type="range" min="1" max="18" value="7" step="1" aria-describedby="minimum">
+        <div class="ends"><span>1</span><span>18</span></div>
+        <p id="minimum">Минимум <b>7 человек</b> в смене. 48 ÷ 7 ≈ 6,86, округляем вверх.</p>
+      </div>
+      <div class="meter">
+        <svg viewBox="0 0 220 124" aria-hidden="true">
+          <path d="M12 111 A98 98 0 0 1 208 111" pathLength="100" stroke="#233955"/>
+          <path d="M12 111 A98 98 0 0 1 208 111" pathLength="100" id="arc"/>
+          <path d="M110 3V23" transform="rotate(-21.42857 110 111)" stroke="#fff" style="stroke-width:3"/>
+        </svg>
+        <div class="dial"><b id="capacity"></b>при плане 48 ч</div>
+        <output id="status" for="team"></output>
+        <small>Загрузка смены <b id="load"></b></small>
+        <small>На менеджера <b id="per"></b> за смену</small>
+      </div>
+      <div class="staff"><h3>Сотрудников в штате</h3>
+        <div>График 5/2 <b id="five"></b></div>
+        <div>6 смен в неделю <b id="six"></b></div>
+        <p id="weekly"></p>
+      </div>
+    </div>
+    <details><summary>Как учесть выходные, отпуска и пики<i data-icon="down"></i></summary>
+      <p>Для 7 человек ежедневно нужны 49 выходов в неделю. В задании указаны и график 5/2, и 6 смен на сотрудника. Считаем отдельно: 49 ÷ 5 → 10 человек, 49 ÷ 6 → 9. Это минимум по числу выходов.</p>
+      <p>Если закладывать по одному дополнительному менеджеру каждый день на подмены, получится 56 выходов: 12 сотрудников при 5/2 или 10 при шести сменах. Это сценарий резерва. Для точного расчёта на пике нужно знать время обработки одного обращения.</p>
+      <p>48 ч — оценка нагрузки для текущего потока. Расчёт одинаков при переключении месяцев, так как помесячных трудозатрат нет. Дуга показывает доступные часы от 0 до 126 (18 × 7). Белая метка — 48 ч. Загрузка равна 48 ч, делённым на доступные часы, и может превышать 100%.</p>
+    </details>
+  </section>
+  <footer>
+    <h2>Ресурсы проекта</h2>
+    <nav aria-label="Ресурсы проекта">
+      <a href="https://t.me/iloyou482716bot"><i data-icon="send"></i>Telegram-бот<i data-icon="out"></i></a>
+      <a href="https://docs.google.com/spreadsheets/d/1SzeaRNBn4ggkP4WDODSsUcjm75qVgyAHKGqQfFiT-RU/edit?gid=0#gid=0"><i data-icon="sheet"></i>Google Таблица<i data-icon="out"></i></a>
+      <a href="https://github.com/lqfanpubg-debug/lenivins-ai-test-task"><i data-icon="git"></i>GitHub<i data-icon="out"></i></a>
+    </nav>
+  </footer>
+</main>
+</body></html>
